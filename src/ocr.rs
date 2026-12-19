@@ -483,7 +483,7 @@ fn word_spans(img: &RgbImage, b: BBox, min_frac: f32) -> Option<(Vec<(i32, i32)>
     let mut spans = Vec::new();
     let (mut start, mut prev) = (cols[0], cols[0]);
     for &c in &cols[1..] {
-        if c - prev - 1 >= thresh {
+        if c - prev > thresh {
             spans.push((x0 + start, x0 + prev + 1));
             start = c;
         }
@@ -785,7 +785,7 @@ pub fn ocr_region(img: &RgbImage, bx: BBox, cfg: &Settings) -> Result<(String, f
 pub fn group_lines(lines: &[Line]) -> Vec<Block> {
     let n = lines.len();
     let mut parent: Vec<usize> = (0..n).collect();
-    fn find(p: &mut Vec<usize>, mut a: usize) -> usize {
+    fn find(p: &mut [usize], mut a: usize) -> usize {
         while p[a] != a {
             p[a] = p[p[a]];
             a = p[a];
@@ -952,7 +952,7 @@ pub fn analyze_block(img: &RgbImage, blk: &mut Block, cfg: &Settings) {
     let bg_rgb = [bg[0] as u8, bg[1] as u8, bg[2] as u8];
     blk.bg = bg_rgb;
     let bg_lum = 0.299 * bg_rgb[0] as f64 + 0.587 * bg_rgb[1] as f64 + 0.114 * bg_rgb[2] as f64;
-    blk.auto = blk.flat && (bg_lum > 200.0 || bg_lum < 60.0);
+    blk.auto = blk.flat && !(60.0..=200.0).contains(&bg_lum);
 
     let diff: Vec<f32> = (0..rw * rh).map(|i| max_diff(&pix(i), &bg)).collect();
     let tmb: Vec<bool> = tm.as_raw().iter().map(|&v| v > 0).collect();

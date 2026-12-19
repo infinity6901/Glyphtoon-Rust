@@ -185,9 +185,8 @@ pub fn crop_rgb(img: &RgbImage, x0: i32, y0: i32, x1: i32, y1: i32) -> RgbImage 
     image::imageops::crop_imm(img, x0 as u32, y0 as u32, (x1 - x0) as u32, (y1 - y0) as u32).to_image()
 }
 
-pub fn resize_rgb(img: &RgbImage, w: u32, h: u32, down_area: bool) -> RgbImage {
-    let filter = if down_area && (w < img.width() || h < img.height()) { FilterType::Triangle } else { FilterType::Triangle };
-    image::imageops::resize(img, w.max(1), h.max(1), filter)
+pub fn resize_rgb(img: &RgbImage, w: u32, h: u32, _down_area: bool) -> RgbImage {
+    image::imageops::resize(img, w.max(1), h.max(1), FilterType::Triangle)
 }
 
 pub fn resize_gray_nearest(img: &GrayImage, w: u32, h: u32) -> GrayImage {

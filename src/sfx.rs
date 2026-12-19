@@ -57,7 +57,7 @@ fn squash_repeats(tok: &str) -> Vec<String> {
     for base in cands.clone() {
         let b: Vec<char> = base.chars().collect();
         let n = b.len();
-        if n >= 2 && n % 2 == 0 && b[..n / 2] == b[n / 2..] {
+        if n >= 2 && n.is_multiple_of(2) && b[..n / 2] == b[n / 2..] {
             let half: String = b[..n / 2].iter().collect();
             if !cands.contains(&half) {
                 cands.push(half);

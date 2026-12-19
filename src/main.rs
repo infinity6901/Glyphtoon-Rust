@@ -1,5 +1,10 @@
 //! GlyphToon (pure Rust): scan, translate, review and re-letter comics.
 
+// The port keeps the Python module's helper surface (some helpers are not wired up yet), and a few
+// numeric kernels index several parallel buffers by channel, so these lints are allowed crate-wide.
+#![allow(dead_code)]
+#![allow(clippy::needless_range_loop, clippy::type_complexity, clippy::too_many_arguments)]
+
 mod config;
 mod engine;
 mod imgops;

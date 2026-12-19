@@ -712,7 +712,7 @@ pub fn list_fonts(refresh: bool) -> Vec<FontEntry> {
     }
     let mut seen = HashSet::new();
     let mut uniq: Vec<FontEntry> = found.into_iter().filter(|f| seen.insert((f.name.clone(), f.style.clone()))).collect();
-    uniq.sort_by(|a, b| (!a.mine, a.name.to_lowercase(), a.style.clone()).cmp(&(!b.mine, b.name.to_lowercase(), b.style.clone())));
+    uniq.sort_by_key(|a| (!a.mine, a.name.to_lowercase(), a.style.clone()));
     *guard = Some(uniq.clone());
     uniq
 }
