@@ -1,0 +1,6 @@
+/target
+/models/
+/output/
+/fonts/
+/settings.json
+*.log
