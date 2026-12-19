@@ -35,5 +35,6 @@ No Python, no ONNX Runtime and no C++ toolchain are needed: neural models run on
 
 ```
 cargo test
+scripts/smoke_test.py --exe target/release/glyphtoon   # needs Python + Pillow
 cargo clippy
 ```
